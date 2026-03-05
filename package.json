@@ -1,8 +1,11 @@
 {
-  "name": "mcp-database-console",
+  "name": "@iflow-mcp/limeload-mcp-database-console",
   "version": "1.0.0",
   "description": "A revolutionary Next.js application that provides a natural language interface for database queries through the MCP-DB Connector",
   "private": false,
+  "bin": {
+    "iflow-mcp-limeload-mcp-database-console": "./dist/mcp-server.js"
+  },
   "keywords": [
     "hacktoberfest",
     "open-source",
@@ -39,7 +42,7 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build && tsc mcp-server.ts --outDir dist --target es2020 --module commonjs --moduleResolution node --esModuleInterop",
     "start": "next start",
     "mock:mcp": "tsx scripts/mock-mcp.ts",
     "dev:all": "concurrently \"tsx scripts/mock-mcp.ts\" \"npm run dev\"",
@@ -51,10 +54,10 @@
     "test": "jest",
     "test:watch": "jest --watch",
     "test:mcp": "tsx scripts/test-mcp-tools.ts",
-    "clean": "rm -rf .next out",
-    "prepare": "npm run type-check"
+    "clean": "rm -rf .next out"
   },
   "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.27.1",
     "jose": "^5.10.0",
     "mcp-handler": "^1.0.1",
     "next": "^15.5.4",
